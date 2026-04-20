@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ganhe R$100 por Dia</title>
+
+<style>
+body {margin:0;font-family:Arial;background:#f0f2f5;}
+header {background:linear-gradient(135deg,#141e30,#243b55);color:white;padding:60px;text-align:center;}
+.container {max-width:600px;margin:auto;}
+.card {background:white;margin:20px;padding:25px;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,0.08);}
+.btn {background:linear-gradient(45deg,#00c853,#00e676);color:white;padding:15px;border-radius:10px;font-weight:bold;text-decoration:none;display:block;text-align:center;}
+.price {font-size:40px;color:#00c853;font-weight:bold;}
+.old {text-decoration:line-through;color:red;}
+.badge {background:#ff1744;color:white;padding:6px 12px;border-radius:20px;}
+.comment {border-bottom:1px solid #eee;padding:10px 0;text-align:left;}
+input {padding:10px;width:100%;border-radius:8px;border:1px solid #ccc;}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💰 Ganhe R$100 Todos os Dias</h1>
+<p>Usando apenas o celular</p>
+<p id="online">🔥 12 pessoas vendo agora</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>📚 Como funciona</h2>
+<p>Aprenda um método simples para ganhar dinheiro usando apenas o celular.</p>
+<p>✔ Começar do zero<br>✔ Fazer vendas<br>✔ Repetir diariamente</p>
+<p style="color:green;font-weight:bold;">Simples e direto.</p>
+</div>
+
+<div class="card">
+<h2>⭐ Avaliações</h2>
+<p style="color:#f1c40f;">★★★★★</p>
+<p><strong>4.9 de 5</strong> baseado em +347 alunos</p>
+</div>
+
+<div class="card">
+<h2>⏳ Oferta</h2>
+<span class="badge">🔥 Restam poucas vagas</span>
+<p class="old">De R$47</p>
+<p class="price">Por apenas R$ 10</p>
+<p id="timer">10:00</p>
+</div>
+
+<!-- VENDAS HOJE -->
+<div class="card">
+<h2>📊 Vendas hoje</h2>
+<p id="vendas" style="font-size:25px;color:green;">
+27 vendas realizadas hoje
+</p>
+</div>
+
+<div class="card">
+<h2>💳 Pagamento</h2>
+
+<a href="https://pixgo.org/pay/THhgDD6AlcWr" target="_blank" rel="noopener noreferrer" class="btn">
+PAGAR COM PIX 💰
+</a>
+
+<p style="text-align:center;font-size:13px;margin-top:10px;">
+Após o pagamento, você receberá o acesso.
+</p>
+
+</div>
+
+<div class="card">
+<h2>💬 Comentários</h2>
+<div id="comentarios"></div>
+
+<input id="inputComentario" placeholder="Digite seu comentário">
+<br><br>
+<button onclick="enviarComentario()" class="btn">Enviar</button>
+</div>
+
+<div class="card">
+<h2>🔒 Garantia</h2>
+<p><strong>7 dias de garantia total</strong></p>
+<p>Se não gostar, devolvemos seu dinheiro.</p>
+</div>
+
+</div>
+
+<script>
+
+// TIMER
+let t=600;
+setInterval(()=>{
+ let m=Math.floor(t/60);
+ let s=t%60;
+ document.getElementById("timer").innerText=m+":"+(s<10?"0"+s:s);
+ t--;
+},1000);
+
+// ONLINE
+setInterval(()=>{
+ document.getElementById("online").innerText="🔥 "+(Math.floor(Math.random()*20)+10)+" pessoas vendo agora";
+},5000);
+
+// VENDAS
+let vendas=27;
+setInterval(()=>{
+ vendas+=Math.floor(Math.random()*2);
+ document.getElementById("vendas").innerText=vendas+" vendas realizadas hoje";
+},6000);
+
+// NOMES E FRASES
+let nomes=["Lucas","Ana","Pedro","João","Maria","Carlos","Fernanda","Rafael","Juliana","Bruna","Gustavo","Larissa","Felipe","Camila","André","Bianca"];
+let frases=["Alguém já comprou?","Funciona mesmo?","Acabei de pagar","Vale a pena?","Vou testar hoje","Muito bom","Top demais","Já comecei hoje"];
+
+// COMENTÁRIOS AUTOMÁTICOS
+function gerarComentario(){
+ let nome=nomes[Math.floor(Math.random()*nomes.length)];
+ let frase=frases[Math.floor(Math.random()*frases.length)];
+ let div=document.createElement("div");
+ div.className="comment";
+ div.innerHTML="<strong>"+nome+"</strong><br>"+frase;
+ document.getElementById("comentarios").prepend(div);
+
+ let tempo=Math.floor(Math.random()*7000)+8000;
+ setTimeout(gerarComentario,tempo);
+}
+setTimeout(gerarComentario,5000);
+
+// COMENTÁRIO DO USUÁRIO
+function enviarComentario(){
+ let txt=document.getElementById("inputComentario").value;
+ if(txt){
+  let div=document.createElement("div");
+  div.className="comment";
+  div.innerHTML="<strong>Você</strong><br>"+txt;
+  document.getElementById("comentarios").prepend(div);
+  document.getElementById("inputComentario").value="";
+ }
+}
+
+</script>
+
+</body>
+</html>
